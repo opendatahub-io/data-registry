@@ -14,6 +14,7 @@ This documentation is for people using the RHOAI Data Registry and its API.
 - [Getting started](user-guide/getting-started.md) — API endpoint and first-request guidance.
 - [Authentication and authorization](user-guide/auth.md) — tokens and effective project roles.
 - [Share registry access](user-guide/sharing.md) — common sharing goals and their limits.
+- [Global Data Registry](user-guide/global-registry.md) — share and curate discoverable assets across an organization.
 - [Auditing and logging](user-guide/auditing-and-logging.md) — what users and administrators can expect to see.
 
 Some user-guide pages are placeholders while release-specific instructions are confirmed for customer-facing documentation.
