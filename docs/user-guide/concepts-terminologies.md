@@ -18,7 +18,7 @@ collection.
 | **Collection**           | A logical group of assets within a project. The API calls it a `namespace`; it is not a Kubernetes namespace or a separate RBAC boundary.             |
 | **Data asset**           | A metadata record for structured or unstructured data. Registering it does not copy or verify the physical data.                                      |
 | **Resource name**        | The immutable technical identifier for an asset. It appears in API paths, is unique within a collection, and contains 1–30 lowercase letters, numbers, or hyphens. It starts and ends with a letter or number. |
-| **Display name**         | The editable, human-readable name shown in the user interface. It contains 1–250 characters, can include spaces, punctuation, and Unicode, and does not need to be unique. If omitted at creation, it defaults to the resource name. |
+| **Display name**         | The editable, human-readable name shown in the user interface. It contains 1–250 characters with at least one non-whitespace character, can include spaces, punctuation, and Unicode, and does not need to be unique. If omitted at creation, it defaults to the resource name. |
 | **Table**                | A structured asset with format and optional schema or location metadata. The Iceberg `tables` API covers Iceberg-format assets.                       |
 | **Generic table**        | A structured asset registered through the Data Registry extension, including non-Iceberg formats such as Parquet or CSV.                              |
 | **Volume**               | An unstructured asset, such as a location containing documents or images. It is not a Kubernetes PersistentVolume.                                    |

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: RHOAI Data Registry API
-  version: 0.11.0
+  version: 0.11.1
   description: |
     The RHOAI Data Registry exposes an **Iceberg REST-shaped API** for
     registering, discovering, and managing data assets across OpenShift AI projects.

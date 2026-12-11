@@ -1,9 +1,11 @@
 type: string
 minLength: 1
 maxLength: 250
+pattern: '\S'
 description: |
   Human-readable asset name shown to users. It may contain spaces,
   punctuation, and Unicode characters, may be shared by multiple assets,
-  and can be changed after creation. It is not used as a technical
-  identifier or in API paths.
+  and can be changed after creation, but it must contain at least one
+  non-whitespace character. It is not used as a technical identifier or in
+  API paths.
 example: Customer Orders – Production
