@@ -24,7 +24,7 @@ curl -i -H 'Authorization: Bearer <token>' \
 The proxy checks the token and the requested operation in the project named in the URL. A valid token alone does not
 grant project access. Treat the token printed by `oc whoami -t` as a secret; do not put it in code, shared notebooks,
 logs, or commits.
-The [Dashboard guide](https://github.com/opendatahub-io/odh-dashboard/tree/main/packages/data-registry/docs)
+The [asset registration walkthrough](https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/data-registry/02-register-data-asset/README.md)
 covers browser use; Dashboard users do not need to paste a token into the UI.
 
 ## Understand project roles

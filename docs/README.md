@@ -12,6 +12,7 @@ This documentation is for people using the RHOAI Data Registry and its API.
 - [API user guide](user-guide/README.md) — overview and links to the consumer topics.
 - [Concepts and terminology](user-guide/concepts-terminologies.md) — projects, collections, assets, and connections.
 - [Getting started](user-guide/getting-started.md) — API endpoint and first-request guidance.
+- [Find and use a registered asset](user-guide/find-and-use-an-asset.md) — locate asset metadata and follow its data reference.
 - [Authentication and authorization](user-guide/auth.md) — tokens and effective project roles.
 - [Share registry access](user-guide/sharing.md) — common sharing goals and their limits.
 - [Auditing and logging](user-guide/auditing-and-logging.md) — what users and administrators can expect to see.

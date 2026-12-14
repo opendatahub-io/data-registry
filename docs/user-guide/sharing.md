@@ -18,6 +18,17 @@ dedicated project, register the asset there, and grant the recipient a registry-
 the asset records metadata; it does not copy the underlying data. Grant storage access separately if the recipient
 needs to read the data. Check the recipient's access to both the shared project and the original project.
 
+For example, after creating `shared-catalog` and registering the asset there, an administrator of that project can
+grant an existing group registry-only read access:
+
+```bash
+oc adm policy add-role-to-group feast-data-registry-viewer data-consumers \
+  -n shared-catalog --rolebinding-name=data-registry-viewers
+```
+
+Have a group member test a real registry read with their own identity. The Dashboard project selector may need a
+separate project-discovery grant; the [customer sharing walkthrough][sharing-example] covers that case.
+
 ## Let someone update a connection Secret
 
 An asset can refer to a connection Secret, but registry permissions do not grant Secret access. If the recipient needs
@@ -27,8 +38,19 @@ their registry access to one asset. Avoid the standard `edit` role when they sho
 [Kubernetes RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#referring-to-resources)
 explains named-resource limits.
 
+For a known, existing Secret, an administrator of `team-a` can add a Role limited to that Secret and bind it to
+`alice`:
+
+```bash
+oc create role connection-secret-updater --verb=get,update,patch \
+  --resource=secrets --resource-name=data-registry-storage -n team-a
+oc create rolebinding connection-secret-updater-alice \
+  --role=connection-secret-updater --user=alice -n team-a
+```
+
 Test the recipient's actual workflow before relying on the narrow Role. The Dashboard's connection editor may need
-additional permissions, and `list secrets` can expose the contents of **all Secrets** in the project.
+additional permissions. The example Role does not grant `list secrets`; adding that permission can expose the
+contents of **all Secrets** in the project.
 Updating a Secret can also affect other resources that use it. For strict isolation, put the asset and its connection
 in a dedicated project or have an administrator update the Secret.
 
@@ -41,6 +63,6 @@ an additional registry role does not remove any permission from `edit`. An edito
 ServiceAccount in the project, so `edit` is not a strict registry write boundary.
 
 For a full exercise with group bindings, Dashboard discovery, and access checks, see the
-[Data Registry customer walkthrough][walkthrough].
+[Data Registry customer walkthrough][sharing-example].
 
-[walkthrough]: https://github.com/red-hat-data-services/red-hat-ai-examples/tree/main/examples/data-registry
+[sharing-example]: https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/data-registry/04-share-registry-access/README.md

@@ -1,22 +1,34 @@
 # Getting started
 
-This page will provide the shortest supported path for making a first Data Registry API request as a RHOAI user.
-
-Data Registry records asset metadata; registering an asset does not upload its underlying data.
+Make a read-only Data Registry API request before registering an asset. The registry stores asset metadata; registering an asset does not upload its data.
 
 ## Before you begin
 
-You need:
+You need an OpenShift login, the project whose registry you want to read, and that project's registry read permission. You also need the HTTPS Data Registry API base URL for your RHOAI installation.
 
-- access to a RHOAI environment where the Data Registry API is available;
-- the project (OpenShift namespace) whose registry you intend to use; and
-- a RHOAI/OpenShift token accepted by that environment.
+## Get the API URL
 
-## Find the API endpoint
+Use the URL supplied by your cluster administrator or the documentation for your installed RHOAI release. The OpenAPI contract's default server is an **in-cluster** address, not a URL that a workstation can necessarily reach. For example, the [RHOAI 3.6 workbench walkthrough](https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/data-registry/03-use-registry-api/README.md) uses its cluster's HTTPS Service and projected service CA. Service names, ports, and external exposure can differ by installation.
 
-The supported API URL and the way to discover it must be documented for each supported deployment. Ask your cluster administrator or consult the product documentation for your installed RHOAI release. A verified discovery procedure and first-request example will be added here.
+## Make your first request
+
+Run this from a terminal that can reach the supplied URL and has `oc` and `curl`. Replace the URL and project with values for your installation:
+
+```bash
+REGISTRY_URL='https://<data-registry-host>'
+PROJECT='team-a'
+
+oc config current-context
+oc whoami
+curl --silent --show-error --include \
+  -H "Authorization: Bearer $(oc whoami -t)" \
+  "$REGISTRY_URL/v1/$PROJECT/namespaces"
+```
+
+A successful response is `200` with a `namespaces` array of collections. A `401` usually means the token is missing or invalid; a `403` means that identity lacks permission in the project named in the URL. If the endpoint uses a private CA, add `--cacert /path/to/ca.crt` to `curl`; keep TLS verification enabled. Treat the token as a secret and do not save it in scripts, shared notebooks, or logs.
 
 ## Next steps
 
-- Learn how to [authenticate and share project access](auth.md).
-- Follow the [Data Registry customer walkthrough](https://github.com/red-hat-data-services/red-hat-ai-examples/tree/main/examples/data-registry) for a step-by-step example.
+- [Find and use a registered asset](find-and-use-an-asset.md) with the same URL and project.
+- [Understand authentication and authorization](auth.md) if access fails.
+- Follow the [Data Registry customer walkthrough](https://github.com/red-hat-data-services/red-hat-ai-examples/tree/main/examples/data-registry) for a complete exercise.

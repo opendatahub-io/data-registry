@@ -6,7 +6,7 @@ The repository contains the OpenAPI contract and a customer-facing user guide.
 
 ## Start here
 
-- [Data Registry API user guide](docs/user-guide/README.md) — concepts, getting started, access control, and auditing and logging.
+- [Data Registry API user guide](docs/user-guide/README.md) — concepts, first request, asset lookup, access control, and auditing and logging.
 - [Rendered API reference](https://opendatahub-io.github.io/data-registry/) and [OpenAPI contract](api-contract/data-registry-api.yaml).
 - [Documentation index](docs/README.md) — the documentation map and related resources.
 
@@ -16,7 +16,7 @@ The current API implementation is part of the [Open Data Hub Feast repository](h
 
 ## Related customer documentation
 
-- [Data Registry dashboard documentation](https://github.com/opendatahub-io/odh-dashboard/tree/main/packages/data-registry/docs) covers the dashboard experience. This repository focuses on programmatic API use.
+- [Data Registry asset registration walkthrough](https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/data-registry/02-register-data-asset/README.md) covers the Dashboard experience. The [Dashboard package docs](https://github.com/opendatahub-io/odh-dashboard/tree/main/packages/data-registry/docs) cover implementation and development.
 - [Data Registry examples in red-hat-ai-examples](https://github.com/red-hat-data-services/red-hat-ai-examples/tree/main/examples/data-registry) provide the longer step-by-step customer walkthrough.
 
 ## Documentation status
