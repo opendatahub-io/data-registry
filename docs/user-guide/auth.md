@@ -11,19 +11,13 @@ Sign in to the cluster hosting the registry and check your identity:
 ```shell
 oc config current-context
 oc whoami
-oc whoami -t
 ```
 
-Send that token to the protected endpoint supplied for your RHOAI environment:
-
-```shell
-curl -i -H 'Authorization: Bearer <token>' \
-  'https://<data-registry-host>/v1/<project>/namespaces'
-```
+Follow the [first API request](getting-started.md#make-your-first-request) to send your token to the protected
+endpoint supplied for your RHOAI environment without printing the token or putting it in `curl`'s arguments.
 
 The proxy checks the token and the requested operation in the project named in the URL. A valid token alone does not
-grant project access. Treat the token printed by `oc whoami -t` as a secret; do not put it in code, shared notebooks,
-logs, or commits.
+grant project access. Treat the token as a secret; do not put it in code, shared notebooks, logs, or commits.
 The [asset registration walkthrough](https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/data-registry/02-register-data-asset/README.md)
 covers browser use; Dashboard users do not need to paste a token into the UI.
 

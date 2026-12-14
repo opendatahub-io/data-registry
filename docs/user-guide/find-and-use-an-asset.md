@@ -8,19 +8,19 @@ Choose a collection from the first request's `namespaces` response. List structu
 
 ```bash
 COLLECTION='training-data'
-curl --silent --show-error \
-  -H "Authorization: Bearer $(oc whoami -t)" \
+printf 'Authorization: Bearer %s\n' "$(oc whoami -t)" | \
+  curl --silent --show-error -H @- \
   "$REGISTRY_URL/v1/$PROJECT/namespaces/$COLLECTION/generic-tables"
-curl --silent --show-error \
-  -H "Authorization: Bearer $(oc whoami -t)" \
+printf 'Authorization: Bearer %s\n' "$(oc whoami -t)" | \
+  curl --silent --show-error -H @- \
   "$REGISTRY_URL/v1/$PROJECT/namespaces/$COLLECTION/volumes"
 ```
 
 Use an asset's **resource name**, rather than its display name, to retrieve its details. For a table named `sales`:
 
 ```bash
-curl --silent --show-error --include \
-  -H "Authorization: Bearer $(oc whoami -t)" \
+printf 'Authorization: Bearer %s\n' "$(oc whoami -t)" | \
+  curl --silent --show-error --include -H @- \
   "$REGISTRY_URL/v1/$PROJECT/namespaces/$COLLECTION/generic-tables/sales"
 ```
 

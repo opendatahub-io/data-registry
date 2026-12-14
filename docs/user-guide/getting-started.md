@@ -20,12 +20,12 @@ PROJECT='team-a'
 
 oc config current-context
 oc whoami
-curl --silent --show-error --include \
-  -H "Authorization: Bearer $(oc whoami -t)" \
+printf 'Authorization: Bearer %s\n' "$(oc whoami -t)" | \
+  curl --silent --show-error --include -H @- \
   "$REGISTRY_URL/v1/$PROJECT/namespaces"
 ```
 
-A successful response is `200` with a `namespaces` array of collections. A `401` usually means the token is missing or invalid; a `403` means that identity lacks permission in the project named in the URL. If the endpoint uses a private CA, add `--cacert /path/to/ca.crt` to `curl`; keep TLS verification enabled. Treat the token as a secret and do not save it in scripts, shared notebooks, or logs.
+A successful response is `200` with a `namespaces` array of collections. A `401` usually means the token is missing or invalid; a `403` means that identity lacks permission in the project named in the URL. If the endpoint uses a private CA, add `--cacert /path/to/ca.crt` to `curl`; keep TLS verification enabled. The pipe keeps the token out of `curl`'s command-line arguments and requires curl 7.55 or later. Treat the token as a secret and do not use shell tracing or save it in scripts, shared notebooks, or logs.
 
 ## Next steps
 
