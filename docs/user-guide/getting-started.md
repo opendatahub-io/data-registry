@@ -1,6 +1,6 @@
 # Getting started
 
-Make a read-only Data Registry API request before registering an asset. The registry stores asset metadata; registering an asset does not upload its data.
+To get started with Data Registry you can make a read-only Data Registry API request. The registry stores asset metadata; registering an asset does not upload its data.
 
 ## Before you begin
 
