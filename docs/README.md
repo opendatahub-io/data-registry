@@ -1,6 +1,6 @@
 # Data Registry documentation
 
-This documentation is for people using the RHOAI Data Registry and its API.
+This documentation is for people using the RHOAI Data Registry and its API, and for administrators who enable and operate it.
 
 ## API reference
 
@@ -18,3 +18,7 @@ This documentation is for people using the RHOAI Data Registry and its API.
 - [Auditing and logging](user-guide/auditing-and-logging.md) — what users and administrators can expect to see.
 
 Some user-guide pages are placeholders while release-specific instructions are confirmed for customer-facing documentation.
+
+## Administrator guide
+
+- [Administrator guide](admin-guide/README.md) — enable and operate the Data Registry, and monitor it with Prometheus metrics (for cluster administrators).
