@@ -8,7 +8,7 @@ You need an OpenShift login, the project whose registry you want to read, and th
 
 ## Get the API URL
 
-Use the URL supplied by your cluster administrator or the documentation for your installed RHOAI release. The OpenAPI contract's default server is an **in-cluster** address, not a URL that a workstation can necessarily reach. For example, the [RHOAI 3.6 workbench walkthrough](https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/data-registry/03-use-registry-api/README.md) uses its cluster's HTTPS Service and projected service CA. Service names, ports, and external exposure can differ by installation.
+Use the URL supplied by your cluster administrator or the documentation for your installed RHOAI release. The OpenAPI contract's default server is an **in-cluster** address, not a URL that a workstation can necessarily reach. For example, the [RHOAI 3.6 workbench walkthrough](https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/data-registry/03-use-registry-api/README.md) uses its cluster's HTTPS Service and projected service CA. Service names, ports, and external exposure can differ by installation. A cluster administrator can read the registry's Route host as described in the [administrator guide](../admin-guide/enable-and-operate.md#what-gets-deployed).
 
 ## Make your first request
 

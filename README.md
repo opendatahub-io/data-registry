@@ -1,12 +1,13 @@
 # RHOAI Data Registry
 
-This repository contains documentation for the RHOAI Data Registry API. It is intended for RHOAI users and applications that need to register, discover, or manage data asset metadata through the API.
+This repository contains documentation for the RHOAI Data Registry API. It is intended for RHOAI users and applications that need to register, discover, or manage data asset metadata through the API. A separate administrator guide covers enabling and operating the Data Registry.
 
-The repository contains the OpenAPI contract and a customer-facing user guide.
+The repository contains the OpenAPI contract, a customer-facing user guide, and an administrator guide.
 
 ## Start here
 
 - [Data Registry API user guide](docs/user-guide/README.md) — concepts, first request, asset lookup, access control, and auditing and logging.
+- [Data Registry administrator guide](docs/admin-guide/README.md) — enabling, operating, and monitoring the Data Registry (for cluster administrators).
 - [Rendered API reference](https://opendatahub-io.github.io/data-registry/) and [OpenAPI contract](api-contract/data-registry-api.yaml).
 - [Documentation index](docs/README.md) — the documentation map and related resources.
 
