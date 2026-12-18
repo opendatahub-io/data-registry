@@ -189,7 +189,8 @@ annotation. No manual certificate management is required.
 
 The Data Registry exposes request metrics at `/metrics` on port `8000`. This section covers what
 an administrator sets up and checks. For the metric definitions, labels, and example queries, see
-[Metrics and monitoring](metrics.md).
+[Metrics and monitoring](metrics.md). For the log format, how to query the logs, and the log
+level, see [Logging](logging.md).
 
 - The feast-server starts a Prometheus metrics endpoint on **`:8000/metrics`** when
   `DATA_REGISTRY_ENABLED=true` (automatic in Data Registry mode).

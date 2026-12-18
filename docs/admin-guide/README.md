@@ -12,3 +12,4 @@ Registry evolves.
 - [Enable and operate the Data Registry](enable-and-operate.md) — enabling, what gets deployed,
   the pod architecture, RBAC roles, TLS, observability, mode transitions, and disabling.
 - [Metrics and monitoring](metrics.md) — the request metrics, how to check the endpoint, and example queries.
+- [Logging](logging.md) — the log format, how to query the logs, and the log level setting.
